@@ -1,0 +1,14 @@
+# virtualenv (installed locally via pip)
+.venv/
+
+# python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# outputs / scratch
+*.mp4
+*.mov
+/out/
+/output/

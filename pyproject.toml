@@ -1,0 +1,31 @@
+[project]
+name = "body-reshape"
+version = "0.1.0"
+description = "Offline body reshape (waist/arm slimming) + optional face swap for videos"
+authors = [
+    {name = "asd841018",email = "asd841018@gmail.com"}
+]
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "numpy>=2.2,<3",
+    "opencv-python-headless>=4.12",
+    "moderngl>=5.12",            # OpenGL/EGL warp for body reshape
+    "insightface>=0.7.3",       # face detection + embedding
+    "onnxruntime-gpu>=1.23",    # InSwapper inference (CUDA)
+    "torch>=2.7",               # GPU paste-back for face swap
+    # mediapipe is intentionally NOT listed here: its declared dependency on
+    # opencv-contrib-python (non-headless, needs libGL) would break headless
+    # installs. Install it separately WITHOUT deps so it reuses the headless
+    # cv2 above (see README "Install"):
+    #   .venv/bin/pip install --no-deps mediapipe==0.10.35
+    #   .venv/bin/pip install absl-py flatbuffers protobuf sounddevice
+]
+
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.poetry]
+packages = [{include = "app"}]
